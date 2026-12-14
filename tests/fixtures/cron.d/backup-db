@@ -1,0 +1,4 @@
+# Invented /etc/cron.d file (system format: user before the command)
+SHELL=/bin/bash
+0 4 * * * root /usr/local/bin/db-backup.sh >> /var/log/db-backup.log 2>&1
+0 5 * * * /usr/local/bin/forgot-user.sh

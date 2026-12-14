@@ -1,0 +1,9 @@
+# Invented crontab of a WordPress server (user www-data)
+MAILTO=""
+
+*/5 * * * * php /var/www/example.com/htdocs/wp-cron.php > /dev/null 2>&1
+0 2 * * * /usr/local/bin/backup.sh --date $(date +%F)
+30 3 * * 1 cd /var/www/example.com && ./scripts/cleanup.sh >> /var/log/cleanup.log 2>&1
+0 9 1 * 1 /usr/local/bin/monthly-report.sh >> /var/log/report.log 2>&1
+0 0 31 * * /usr/local/bin/archive.sh >> /var/log/archive.log 2>&1
+15 25 * * * /usr/local/bin/never.sh

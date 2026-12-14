@@ -1,0 +1,2 @@
+0 6 * * * root /usr/local/bin/report.sh
+0 7 * * * root /usr/local/bin/no-newline.sh

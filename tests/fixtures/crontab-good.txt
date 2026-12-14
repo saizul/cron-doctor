@@ -1,0 +1,8 @@
+# Invented crontab after the fixes
+PATH=/usr/local/bin:/usr/bin:/bin
+MAILTO=ops@example.com
+
+*/5 * * * * flock -n /tmp/wp-cron.lock php /var/www/example.com/htdocs/wp-cron.php >> /var/log/wp-cron.log 2>&1
+0 2 * * * /usr/local/bin/backup.sh --date $(date +\%F) >> /var/log/backup.log 2>&1
+30 3 * * mon /var/www/example.com/scripts/cleanup.sh >> /var/log/cleanup.log 2>&1
+@daily /usr/local/bin/rotate-reports.sh
