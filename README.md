@@ -170,7 +170,7 @@ env -i HOME="$HOME" SHELL=/bin/sh PATH=/usr/bin:/bin /bin/sh -c 'your command he
 ```python
 from cron_doctor import lint_text, parse_schedule, describe
 
-print(describe(parse_schedule("30 3 * * 1")))        # at 03:30 on Monday
+print(describe(parse_schedule("30 3 * * 1")))  # at 03:30 on Monday
 result = lint_text(open("/etc/crontab").read(), "/etc/crontab")
 for f in result.findings:
     print(f.level, f.line, f.message)
